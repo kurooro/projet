@@ -92,8 +92,8 @@ const sendNotification = async (data) => {
     };
 
     try {
-        let info = await transporter.sendMail(mailOptions);
-        logger.info(`Email sent successfully: ${info.messageId}`);
+        let emailInfo = await transporter.sendMail(mailOptions);
+        logger.info(`Email sent successfully: ${emailInfo.messageId}`);
         return true;
     } catch (error) {
         logger.error(`Error sending email: ${error.message}`);

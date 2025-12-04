@@ -38,19 +38,19 @@ exports.createRequest = async (req, res) => {
     }
 
     // 2. Sanitization
-    const data = validation.data;
-    const cleanDetails = data.details ? xss(data.details) : '';
-    const cleanFirstName = xss(data.firstName);
-    const cleanLastName = xss(data.lastName);
-    const cleanAddress = data.address ? xss(data.address) : '';
-    const cleanZip = data.zip ? xss(data.zip) : '';
-    const cleanCity = data.city ? xss(data.city) : '';
-    const cleanComplement = data.complement ? xss(data.complement) : '';
+    const requestData = validation.data;
+    const cleanDetails = requestData.details ? xss(requestData.details) : '';
+    const cleanFirstName = xss(requestData.firstName);
+    const cleanLastName = xss(requestData.lastName);
+    const cleanAddress = requestData.address ? xss(requestData.address) : '';
+    const cleanZip = requestData.zip ? xss(requestData.zip) : '';
+    const cleanCity = requestData.city ? xss(requestData.city) : '';
+    const cleanComplement = requestData.complement ? xss(requestData.complement) : '';
 
     // 3. Database Insertion
-    const partsJson = JSON.stringify(data.parts);
+    const partsJson = JSON.stringify(requestData.parts);
     const sql = `INSERT INTO requests (plate, parts, details, part_condition, firstName, lastName, phone, email, address, zip, city, address_complement) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-    const params = [data.plate, partsJson, cleanDetails, data.condition || 'Mixte', cleanFirstName, cleanLastName, data.phone, data.email, cleanAddress, cleanZip, cleanCity, cleanComplement];
+    const params = [requestData.plate, partsJson, cleanDetails, requestData.condition || 'Mixte', cleanFirstName, cleanLastName, requestData.phone, requestData.email, cleanAddress, cleanZip, cleanCity, cleanComplement];
 
     try {
         const [result] = await db.query(sql, params);
@@ -61,14 +61,14 @@ exports.createRequest = async (req, res) => {
         // 4. Email Notification (Async)
         sendNotification({
             id: requestId,
-            plate: data.plate,
-            parts: data.parts,
+            plate: requestData.plate,
+            parts: requestData.parts,
             details: cleanDetails,
-            condition: data.condition,
+            condition: requestData.condition,
             firstName: cleanFirstName,
             lastName: cleanLastName,
-            phone: data.phone,
-            email: data.email,
+            phone: requestData.phone,
+            email: requestData.email,
             address: cleanAddress,
             zip: cleanZip,
             city: cleanCity,

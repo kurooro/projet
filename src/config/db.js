@@ -47,9 +47,9 @@ const initializeDb = async () => {
 
         // Attempt to add columns if they don't exist (for existing DBs)
         // Note: IF NOT EXISTS for columns is not standard SQL, so we use try/catch blocks for safety on existing tables
-        try { await conn.query("ALTER TABLE requests ADD COLUMN address VARCHAR(255)"); } catch (e) { }
-        try { await conn.query("ALTER TABLE requests ADD COLUMN zip VARCHAR(20)"); } catch (e) { }
-        try { await conn.query("ALTER TABLE requests ADD COLUMN address_complement VARCHAR(255)"); } catch (e) { }
+        try { await conn.query("ALTER TABLE requests ADD COLUMN address VARCHAR(255)"); } catch (e) { logger.debug('Column address likely exists'); }
+        try { await conn.query("ALTER TABLE requests ADD COLUMN zip VARCHAR(20)"); } catch (e) { logger.debug('Column zip likely exists'); }
+        try { await conn.query("ALTER TABLE requests ADD COLUMN address_complement VARCHAR(255)"); } catch (e) { logger.debug('Column address_complement likely exists'); }
 
         // Check if catalog is empty before seeding
         const [rows] = await conn.query('SELECT COUNT(*) as count FROM parts_catalog');

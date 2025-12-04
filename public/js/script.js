@@ -204,22 +204,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // Part Search Input
     if (searchInput && autocompleteList) {
         searchInput.addEventListener("input", function (e) {
-            const val = this.value;
+            const inputValue = this.value;
             autocompleteList.innerHTML = "";
-            if (!val) {
+            if (inputValue.length < 3) {
                 autocompleteList.classList.add('hidden');
                 return;
             }
 
-            let matches = carParts.filter(p => p.toLowerCase().includes(val.toLowerCase()));
+            let matches = carParts.filter(p => p.toLowerCase().includes(inputValue.toLowerCase()));
+
+            // Sort: StartsWith first, then alphabetical
+            matches.sort((a, b) => {
+                const aStarts = a.toLowerCase().startsWith(inputValue.toLowerCase());
+                const bStarts = b.toLowerCase().startsWith(inputValue.toLowerCase());
+                if (aStarts && !bStarts) return -1;
+                if (!aStarts && bStarts) return 1;
+                return a.localeCompare(b);
+            });
 
             // Custom add
-            if (val.length > 1) {
+            if (inputValue.length > 1) {
                 const customDiv = document.createElement("div");
-                customDiv.innerHTML = `Ajouter "<strong>${val}</strong>"`;
+                customDiv.innerHTML = `Ajouter "<strong>${inputValue}</strong>"`;
                 customDiv.className = "p-2 hover:bg-brand-primary cursor-pointer text-white border-b border-white/10";
                 customDiv.addEventListener("click", function () {
-                    addPart(val);
+                    addPart(inputValue);
                 });
                 autocompleteList.appendChild(customDiv);
             }
@@ -328,16 +337,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Phone Formatter
     if (phoneInput) {
         phoneInput.addEventListener('input', (e) => {
-            let val = e.target.value.replace(/\D/g, '');
-            if (val.length > 10) val = val.substring(0, 10);
-            const formatted = val.replace(/(\d{2})(?=\d)/g, '$1 ');
+            let inputValue = e.target.value.replace(/\D/g, '');
+            if (inputValue.length > 10) inputValue = inputValue.substring(0, 10);
+            const formatted = inputValue.replace(/(\d{2})(?=\d)/g, '$1 ');
             e.target.value = formatted;
         });
         phoneInput.addEventListener('blur', (e) => {
-            let val = e.target.value.replace(/\D/g, '');
-            if (val.length === 9 && !val.startsWith('0')) {
-                val = '0' + val;
-                e.target.value = val.replace(/(\d{2})(?=\d)/g, '$1 ');
+            let inputValue = e.target.value.replace(/\D/g, '');
+            if (inputValue.length === 9 && !inputValue.startsWith('0')) {
+                inputValue = '0' + inputValue;
+                e.target.value = inputValue.replace(/(\d{2})(?=\d)/g, '$1 ');
             }
         });
     }
@@ -345,10 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Email Validation
     if (emailInput) {
         emailInput.addEventListener('input', (e) => {
-            const val = e.target.value;
+            const inputValue = e.target.value;
             const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (val.length > 0) {
-                e.target.style.borderColor = regex.test(val) ? '#22c55e' : '#ef4444';
+            if (inputValue.length > 0) {
+                e.target.style.borderColor = regex.test(inputValue) ? '#22c55e' : '#ef4444';
             } else {
                 e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
             }
@@ -365,8 +374,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             try {
-                const res = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${query}&type=municipality&limit=5`);
-                const data = await res.json();
+                const response = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${query}&type=municipality&limit=5`);
+                const data = await response.json();
                 cityList.innerHTML = '';
                 if (data.features && data.features.length > 0) {
                     cityList.classList.remove('hidden');
@@ -445,41 +454,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (addressInput) {
         let timeoutId;
+        const renderAddressSuggestions = (features) => {
+            suggestionsBox.innerHTML = '';
+            if (features && features.length > 0) {
+                suggestionsBox.classList.remove('hidden');
+                features.forEach(feature => {
+                    const div = document.createElement('div');
+                    div.className = 'p-3 hover:bg-brand-primary hover:text-white cursor-pointer text-sm text-brand-muted transition-colors border-b border-white/5 last:border-0';
+                    div.textContent = feature.properties.label;
+                    div.addEventListener('click', () => {
+                        addressInput.value = feature.properties.label;
+                        zipInput.value = feature.properties.postcode;
+                        cityInput.value = feature.properties.city;
+                        streetInput.value = feature.properties.name; // Street name only
+                        suggestionsBox.classList.add('hidden');
+                        // Hide manual fields if they were open, as we found an address
+                        manualFields.classList.add('hidden');
+                    });
+                    suggestionsBox.appendChild(div);
+                });
+            } else {
+                suggestionsBox.classList.add('hidden');
+            }
+        };
+
         addressInput.addEventListener('input', (e) => {
             clearTimeout(timeoutId);
-            const query = e.target.value;
+            const searchQuery = e.target.value;
 
-            if (query.length < 3) {
+            if (searchQuery.length < 3) {
                 suggestionsBox.classList.add('hidden');
                 return;
             }
 
             timeoutId = setTimeout(async () => {
                 try {
-                    const response = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(query)}&limit=5`);
+                    const response = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(searchQuery)}&limit=5`);
                     const data = await response.json();
-
-                    suggestionsBox.innerHTML = '';
-                    if (data.features && data.features.length > 0) {
-                        suggestionsBox.classList.remove('hidden');
-                        data.features.forEach(feature => {
-                            const div = document.createElement('div');
-                            div.className = 'p-3 hover:bg-brand-primary hover:text-white cursor-pointer text-sm text-brand-muted transition-colors border-b border-white/5 last:border-0';
-                            div.textContent = feature.properties.label;
-                            div.addEventListener('click', () => {
-                                addressInput.value = feature.properties.label;
-                                zipInput.value = feature.properties.postcode;
-                                cityInput.value = feature.properties.city;
-                                streetInput.value = feature.properties.name; // Street name only
-                                suggestionsBox.classList.add('hidden');
-                                // Hide manual fields if they were open, as we found an address
-                                manualFields.classList.add('hidden');
-                            });
-                            suggestionsBox.appendChild(div);
-                        });
-                    } else {
-                        suggestionsBox.classList.add('hidden');
-                    }
+                    renderAddressSuggestions(data.features);
                 } catch (err) {
                     console.error("Address API Error:", err);
                 }
