@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ⚠️ ACCESSIBILITÉ : Suppression de user-scalable=no pour permettre le zoom -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DISTRIB.CARS à Pontonx-sur-l'Adour : Vente de pièces auto, turbos, injecteurs et pneus. Devis gratuit sous 4h. Pièces neuves et d'occasion.">
+    <title>Pièces Auto Neuves & Occasion à Pontonx (40) - Moteurs, Turbos, Pneus | DISTRIB.CARS</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+
+    <!-- Social SEO (Open Graph) -->
+    <meta property="og:title" content="DISTRIB.CARS - Pièces Auto à Pontonx-sur-l'Adour">
+    <meta property="og:description"
+        content="Vente de pièces auto neuves et d'occasion. Moteurs, Turbos, Injecteurs. Devis gratuit sous 4h.">
+    <meta property="og:image" content="https://distrib.cars/img/img1.jpg">
+    <meta property="og:url" content="https://distrib.cars">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <!-- ⚠️ PERFORMANCE : En production, remplacez ce CDN par une version compilée de Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Config Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#050505',
+                            dark: '#121212',
+                            surface: '#1E1E1E',
+                            primary: '#D35400',
+                            primaryHover: '#FF6B00',
+                            light: '#E5E5E5',
+                            // ⚠️ ACCESSIBILITÉ : Couleur éclaircie pour un meilleur contraste (Ratio > 4.5:1)
+                            muted: '#E2E8F0',
+                            success: '#22c55e'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                        mono: ['Courier Prime', 'monospace'],
+                    },
+                    boxShadow: {
+                        'sharp': '0 4px 0 rgba(0,0,0,0.5)',
+                        'glow': '0 0 20px rgba(211, 84, 0, 0.3)',
+                        'card': '0 10px 30px -10px rgba(0, 0, 0, 0.5)'
+                    },
+                    backgroundImage: {
+                        'dots': 'radial-gradient(#333 1px, transparent 1px)'
+                    },
+                    screens: {
+                        'xs': '375px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts Optimized Loading Strategy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Roboto:wght@300;400;500;700&family=Courier+Prime:wght@700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Roboto:wght@300;400;500;700&family=Courier+Prime:wght@700&display=swap"
+            rel="stylesheet">
+    </noscript>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SEO: JSON-LD LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoPartsStore",
+      "name": "DISTRIB.CARS",
+      "image": "img/img1.jpg",
+      "telephone": "06 41 31 90 75",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "258 avenue du Marensin",
+        "addressLocality": "Pontonx-sur-l'Adour",
+        "postalCode": "40465",
+        "addressCountry": "FR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "12:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "14:00",
+          "closes": "17:30"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<!-- ⚠️ UX : pb-24 pour éviter que la sticky bar mobile ne cache le contenu du bas -->
+
+<body
+    class="antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen pb-24 lg:pb-0">
+
+    <!-- HEADER -->
+    <header
+        class="fixed w-full top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-white/10 h-16 md:h-20 flex items-center shadow-lg transition-all duration-300">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group shrink-0" aria-label="Retour à l'accueil DISTRIB.CARS">
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-xl md:text-3xl leading-none text-white tracking-tighter">
+                        DISTRIB<span class="text-brand-primary">.CARS</span>
+                    </span>
+                    <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-brand-muted">Vente
+                        Pièces Auto</span>
+                </div>
+            </a>
+
+            <!-- Nav (Desktop) -->
+            <!-- ⚠️ SEO : Ajout des attributs title pour le contexte -->
+            <nav
+                class="hidden lg:flex items-center gap-8 font-heading font-bold uppercase text-sm text-brand-light tracking-wide">
+                <a href="#process" title="Comprendre le fonctionnement de la commande"
+                    class="nav-link hover:text-brand-primary transition-colors">Comment ça marche</a>
+                <a href="#expertise" title="Voir notre catalogue de pièces auto"
+                    class="nav-link hover:text-brand-primary transition-colors">Catalogue</a>
+                <a href="#avis" title="Lire les avis de nos clients"
+                    class="nav-link hover:text-brand-primary transition-colors">Avis</a>
+                <a href="#atelier" title="Localiser notre magasin à Pontonx"
+                    class="nav-link hover:text-brand-primary transition-colors">Le Magasin</a>
+                <a href="#faq" title="Questions Fréquentes"
+                    class="nav-link hover:text-brand-primary transition-colors">FAQ</a>
+            </nav>
+
+            <!-- CTA (Desktop) -->
+            <div class="hidden lg:flex items-center gap-6">
+                <a href="tel:0641319075" class="flex flex-col items-end group" title="Appeler le service commercial">
+                    <span
+                        class="text-[10px] font-bold uppercase text-brand-muted group-hover:text-brand-primary transition-colors">Conseil
+                        Vente</span>
+                    <span class="font-heading font-bold text-xl text-white leading-none">06 41 31 90 75</span>
+                </a>
+                <button onclick="openModal()"
+                    class="bg-brand-primary hover:bg-brand-primaryHover text-white px-5 py-2 rounded font-heading font-bold uppercase text-sm transition-all shadow-lg transform hover:scale-105">
+                    Demande Spécifique
+                </button>
+            </div>
+
+            <!-- Mobile Burger -->
+            <button class="lg:hidden text-2xl text-white p-2" aria-label="Ouvrir le menu de navigation"
+                onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-brand-dark/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) lg:hidden flex flex-col w-full h-screen">
+        <div class="p-4 flex justify-between items-center border-b border-white/10">
+            <span class="font-heading font-bold text-xl text-white">MENU</span>
+            <button onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"
+                aria-label="Fermer le menu" class="text-3xl text-brand-primary p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 gap-6 font-heading font-bold text-2xl uppercase text-white overflow-y-auto">
+            <a href="#process"
+                onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Fonctionnement</a>
+            <a href="#expertise"
+                onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Catalogue</a>
+            <a href="#avis" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Avis
+                Clients</a>
+            <a href="#atelier"
+                onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Magasin</a>
+            <a href="#faq" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">FAQ</a>
+            <button onclick="openModal(); document.getElementById('mobile-menu').classList.add('translate-x-full')"
+                class="text-left text-brand-primary">Demande Spécifique</button>
+        </nav>
+    </div>
+
+    <!-- COOKIE BANNER -->
+    <div id="cookie-banner"
+        class="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-brand-surface border border-white/10 p-6 rounded-lg shadow-2xl z-[100] transform translate-y-full opacity-0 transition-all duration-500">
+        <div class="flex items-start gap-4">
+            <div class="text-brand-primary text-2xl"><i class="fa-solid fa-cookie-bite"></i></div>
+            <div>
+                <h4 class="font-heading font-bold text-white uppercase mb-2">Cookies</h4>
+                <p class="text-brand-muted text-xs mb-4">Nous utilisons des cookies techniques pour assurer le bon
+                    fonctionnement du site. En continuant, vous acceptez leur utilisation.</p>
+                <div class="flex gap-2">
+                    <button onclick="acceptCookies()"
+                        class="bg-brand-primary hover:bg-brand-primaryHover text-white text-xs font-bold uppercase px-4 py-2 rounded transition-colors">Accepter</button>
+                    <button onclick="acceptCookies()"
+                        class="text-brand-muted hover:text-white text-xs font-bold uppercase px-4 py-2 transition-colors">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-24 pb-16 lg:pt-40 lg:pb-32 bg-brand-black overflow-hidden flex-shrink-0">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <!-- ⚠️ SEO : Alt text optimisé + LCP Priority -->
+            <img src="img/img3.jpg" alt="Moteur automobile reconditionné et pièces détachées à Pontonx-sur-l'Adour"
+                width="1920" height="1080" class="w-full h-full object-cover opacity-30 grayscale" fetchpriority="high">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-brand-dark/40"></div>
+            <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-20">
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10 flex flex-col items-center text-center w-full max-w-7xl">
+
+            <div class="fade-up w-full">
+                <div
+                    class="inline-flex items-center gap-2 bg-white/5 border border-white/10 backdrop-blur-sm px-4 py-1 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+                    <span
+                        class="text-brand-muted text-[10px] sm:text-xs font-bold uppercase tracking-widest">Pontonx-sur-l'Adour</span>
+                </div>
+
+                <h1
+                    class="font-heading text-4xl sm:text-6xl lg:text-8xl font-bold text-white uppercase leading-tight mb-6 drop-shadow-2xl break-words py-2">
+                    Pièces neuves & d’occasion <br>
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-orange-500 inline-block pb-2">au
+                        meilleur prix</span>
+                </h1>
+
+                <p
+                    class="text-brand-muted text-sm sm:text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed px-2">
+                    Expert Turbos, Moteurs, Injecteurs et Pneumatiques.<br class="hidden sm:block">
+                    <span class="text-white font-medium">Vente sur commande uniquement.</span>
+                </p>
+            </div>
+
+            <!-- MODULE PLAQUE -->
+            <div
+                class="fade-up w-full max-w-4xl bg-white/5 backdrop-blur-md border border-white/10 p-3 sm:p-6 rounded-xl shadow-2xl mx-auto mt-4">
+
+                <div
+                    class="flex flex-wrap justify-center items-center gap-2 mb-4 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-brand-muted text-center">
+                    <span class="text-brand-primary">1. Identifiez votre véhicule</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    <span>2. Recevez votre prix</span>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 items-stretch">
+
+                    <!-- Plaque Immat -->
+                    <div
+                        class="flex-grow relative flex h-16 sm:h-20 md:h-24 border-2 border-black bg-white rounded-sm overflow-hidden shadow-inner min-w-0">
+                        <div
+                            class="bg-[#003399] w-10 sm:w-14 flex flex-col justify-between py-1 sm:py-2 shrink-0 h-full relative">
+                            <div class="w-full h-1/2 flex justify-center items-start pt-1">
+                                <div class="w-6 h-6 sm:w-8 sm:h-8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
+                                        <g fill="#FFCC00">
+                                            <path d="M256 76l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M346 100l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M411 165l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M435 255l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M411 345l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M346 410l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M256 434l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M166 410l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M101 345l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M77 255l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M101 165l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                            <path d="M166 100l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" />
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="w-full h-1/2 flex justify-center items-end pb-1">
+                                <span
+                                    class="text-white font-heading font-bold text-2xl sm:text-3xl leading-none">F</span>
+                            </div>
+                        </div>
+                        <!-- ⚠️ UX : Ajout de onkeydown pour valider avec Entrée -->
+                        <input type="text" placeholder="AA-123-AA"
+                            class="flex-1 min-w-0 h-full text-center text-2xl sm:text-4xl md:text-5xl font-mono font-bold uppercase text-black placeholder-gray-300 outline-none bg-transparent plate-input px-2 z-10 transition-colors"
+                            maxlength="9" id="plate-input" enterkeyhint="go" autocapitalize="characters"
+                            spellcheck="false" onkeydown="if(event.key === 'Enter') openModal()"
+                            aria-label="Numéro d'immatriculation">
+                        <div
+                            class="bg-[#003399] w-10 sm:w-14 flex flex-col items-center justify-center shrink-0 relative">
+                            <div
+                                class="absolute top-2 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-sm flex overflow-hidden shadow-sm border border-white/10">
+                                <div class="w-1/3 h-full bg-blue-700"></div>
+                                <div class="w-1/3 h-full bg-white"></div>
+                                <div class="w-1/3 h-full bg-red-600"></div>
+                            </div>
+                            <span class="text-white font-heading font-bold text-lg sm:text-2xl mt-8">40</span>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Action -->
+                    <button onclick="openModal()"
+                        class="bg-brand-primary hover:bg-brand-primaryHover text-white font-heading font-bold uppercase px-6 py-4 md:py-0 h-16 sm:h-20 md:h-auto rounded-sm transition-all shadow-glow flex flex-col items-center justify-center gap-1 min-w-full md:min-w-[250px] group relative overflow-hidden shrink-0">
+                        <span class="relative z-10 text-xl sm:text-2xl leading-none">OBTENIR MON PRIX</span>
+                        <span
+                            class="text-xs sm:text-sm font-sans font-medium opacity-90 z-10 tracking-wide leading-none relative">Prix
+                            & Dispo sous 4h*</span>
+                        <div
+                            class="absolute top-0 left-[-100%] w-1/2 h-full bg-white/20 transform -skew-x-12 transition-all duration-700 group-hover:left-[150%] z-0">
+                        </div>
+                    </button>
+                </div>
+
+                <div
+                    class="bg-brand-surface mt-3 px-4 py-3 rounded border border-white/10 flex items-start md:items-center gap-3 text-xs sm:text-sm text-brand-muted font-medium tracking-wide shadow-sm">
+                    <i class="fa-solid fa-circle-info text-brand-primary mt-0.5 md:mt-0 shrink-0"></i>
+                    <span class="flex-1">Saisissez votre plaque pour vérifier la compatibilité. Devis sous 4h (heures
+                        ouvrées).</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESSUS -->
+    <section id="process" class="py-16 bg-brand-surface border-y border-white/5">
+        <div class="container mx-auto px-4 sm:px-6 text-center">
+            <h3 class="text-white font-heading font-bold text-2xl md:text-3xl uppercase mb-12">Comment ça marche ?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <div class="flex flex-col items-center fade-up">
+                    <div
+                        class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-dark border-2 border-brand-primary/50 flex items-center justify-center text-brand-primary text-2xl md:text-3xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <h4 class="text-white font-bold uppercase mb-2 text-lg">Demande</h4>
+                    <p class="text-brand-muted text-sm max-w-xs">Envoyez votre plaque et la pièce recherchée.</p>
+                </div>
+                <div class="flex flex-col items-center fade-up" style="transition-delay: 100ms;">
+                    <div
+                        class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-dark border-2 border-brand-primary/50 flex items-center justify-center text-brand-primary text-2xl md:text-3xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h4 class="text-white font-bold uppercase mb-2 text-lg">Devis Gratuit</h4>
+                    <p class="text-brand-muted text-sm max-w-xs">Réponse sous 4h (pendant les heures d'ouverture).</p>
+                </div>
+                <div class="flex flex-col items-center fade-up" style="transition-delay: 200ms;">
+                    <div
+                        class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-dark border-2 border-brand-primary/50 flex items-center justify-center text-brand-primary text-2xl md:text-3xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h4 class="text-white font-bold uppercase mb-2 text-lg">Retrait</h4>
+                    <p class="text-brand-muted text-sm max-w-xs">Validez la commande et venez récupérer votre pièce
+                        neuve ou d'occasion au magasin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVEAU: BANDEAU MARQUES DE CONFIANCE -->
+    <section class="py-10 bg-brand-black border-b border-white/5">
+        <div class="container mx-auto px-4 overflow-hidden">
+            <p class="text-center text-brand-muted text-xs font-bold uppercase tracking-widest mb-6">Nous travaillons
+                avec les meilleures marques</p>
+            <div
+                class="flex justify-center items-center flex-wrap gap-8 md:gap-16 opacity-50 hover:opacity-100 transition-opacity duration-500">
+                <!-- Logos Textuels Stylisés -->
+                <span class="text-white font-heading font-bold text-2xl">BOSCH</span>
+                <span class="text-white font-heading font-bold text-2xl">VALEO</span>
+                <span class="text-white font-heading font-bold text-2xl italic">Garrett</span>
+                <span class="text-white font-heading font-bold text-2xl">LUK</span>
+                <span class="text-white font-heading font-bold text-2xl">BREMBO</span>
+                <span class="text-white font-heading font-bold text-2xl italic">MICHELIN</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section id="expertise" class="py-16 md:py-24 bg-brand-dark bg-dots bg-[length:20px_20px]">
+        <div class="container mx-auto px-4 md:px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 fade-up gap-4">
+                <div>
+                    <span class="text-brand-primary font-bold uppercase tracking-widest text-xs mb-1 block">Nos
+                        Produits</span>
+                    <h2 class="font-heading text-3xl md:text-5xl font-bold text-white uppercase">Catalogue</h2>
+                </div>
+                <div class="hidden md:block w-1/3 h-px bg-white/10 mb-4"></div>
+                <p class="text-brand-muted text-xs md:text-sm max-w-xs text-right hidden md:block">
+                    Pièces techniques sur commande.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+                <!-- Carte Moteur -->
+                <article itemscope itemtype="https://schema.org/Product"
+                    class="bg-brand-surface rounded-lg overflow-hidden shadow-card group border border-white/5 fade-up flex flex-col hover-lift">
+                    <meta itemprop="name" content="Moteurs Complets">
+                    <meta itemprop="description" content="Moteurs neufs et occasions garantis. Tous modèles.">
+                    <div class="h-48 overflow-hidden relative bg-black shrink-0">
+                        <div
+                            class="absolute top-3 right-3 z-20 bg-brand-primary text-white px-2 py-1 text-[10px] font-bold uppercase tracking-widest shadow-md">
+                            Sur Devis</div>
+                        <img itemprop="image" src="img/img3.jpg"
+                            alt="Moteur complet occasion et neuf garanti - Distrib.cars Landes" width="600" height="400"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading text-xl font-bold text-white uppercase mb-2">Moteurs Complets</h3>
+                        <p class="text-brand-muted text-sm mb-4 flex-grow">Moteurs <strong>échange standard</strong> et
+                            <strong>occasion garantis</strong>. Toutes marques (Renault, Peugeot, BMW...). Kilométrage
+                            certifié.
+                        </p>
+                        <button onclick="openModalWithContext('Moteur')"
+                            class="w-full border border-white/20 text-brand-light font-bold uppercase text-xs py-3 hover:bg-white hover:text-brand-black transition-colors tracking-widest mt-auto">
+                            Prix & Dispo
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Carte Turbo -->
+                <article itemscope itemtype="https://schema.org/Product"
+                    class="bg-brand-surface rounded-lg overflow-hidden shadow-card group border border-white/5 fade-up flex flex-col hover-lift">
+                    <meta itemprop="name" content="Turbos">
+                    <meta itemprop="description" content="Turbo neuf et d'occasion à prix compétitif.">
+                    <div class="h-48 overflow-hidden relative bg-black shrink-0">
+                        <div
+                            class="absolute top-3 right-3 z-20 bg-brand-primary text-white px-2 py-1 text-[10px] font-bold uppercase tracking-widest shadow-md">
+                            Sur Devis</div>
+                        <img itemprop="image" src="img/img5.jpg" alt="Turbo Garrett neuf et échange standard pas cher"
+                            width="600" height="400" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading text-xl font-bold text-white uppercase mb-2">Turbos</h3>
+                        <p class="text-brand-muted text-sm mb-4 flex-grow">Spécialiste <strong>Turbo Neuf</strong> et
+                            <strong>Échange Standard</strong>. Garrett, KKK, IHI. Prix imbattables dans les Landes.
+                        </p>
+                        <button onclick="openModalWithContext('Turbo')"
+                            class="w-full border border-white/20 text-brand-light font-bold uppercase text-xs py-3 hover:bg-white hover:text-brand-black transition-colors tracking-widest mt-auto">
+                            Prix & Dispo
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Carte Injecteurs -->
+                <article itemscope itemtype="https://schema.org/Product"
+                    class="bg-brand-surface rounded-lg overflow-hidden shadow-card group border border-white/5 fade-up flex flex-col hover-lift">
+                    <meta itemprop="name" content="Injecteurs">
+                    <meta itemprop="description" content="injecteurs neuf et occasion origine prix compétitif.">
+                    <div class="h-48 overflow-hidden relative bg-black shrink-0">
+                        <div
+                            class="absolute top-3 right-3 z-20 bg-brand-primary text-white px-2 py-1 text-[10px] font-bold uppercase tracking-widest shadow-md">
+                            Sur Devis</div>
+                        <img itemprop="image" src="img/img4.jpg" alt="injecteurs diesel haute pression Bosch et Siemens"
+                            width="600" height="400" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading text-xl font-bold text-white uppercase mb-2">Injecteurs</h3>
+                        <p class="text-brand-muted text-sm mb-4 flex-grow">Injecteurs Diesel/Essence. <strong>Bosch,
+                                Siemens, Delphi</strong>. Contrôlés et garantis.</p>
+                        <button onclick="openModalWithContext('Injecteurs')"
+                            class="w-full border border-white/20 text-brand-light font-bold uppercase text-xs py-3 hover:bg-white hover:text-brand-black transition-colors tracking-widest mt-auto">
+                            Prix & Dispo
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Carte Pneus -->
+                <article itemscope itemtype="https://schema.org/Product"
+                    class="bg-brand-surface rounded-lg overflow-hidden shadow-card group border border-white/5 fade-up flex flex-col hover-lift">
+                    <meta itemprop="name" content="Pneumatiques">
+                    <meta itemprop="description" content="Distributeur Cooper Tires & Michelin. Vente pneus neufs.">
+                    <div class="h-48 overflow-hidden relative bg-black shrink-0">
+                        <div
+                            class="absolute top-3 right-3 z-20 bg-brand-primary text-white px-2 py-1 text-[10px] font-bold uppercase tracking-widest shadow-md">
+                            Sur Devis</div>
+                        <img itemprop="image" src="img/img2.jpg" alt="Vente pneus neufs Michelin et Cooper à Pontonx"
+                            width="600" height="400" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading text-xl font-bold text-white uppercase mb-2">Pneumatiques</h3>
+                        <p class="text-brand-muted text-sm mb-4 flex-grow">Vente et Montage de pneus toutes tailles.
+                            <strong>Michelin, Cooper, Hankook</strong>.
+                        </p>
+                        <button onclick="openModalWithContext('Pneus')"
+                            class="w-full border border-white/20 text-brand-light font-bold uppercase text-xs py-3 hover:bg-white hover:text-brand-black transition-colors tracking-widest mt-auto">
+                            Prix & Dispo
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Carte Freinage -->
+                <article itemscope itemtype="https://schema.org/Product"
+                    class="bg-brand-surface rounded-lg overflow-hidden shadow-card group border border-white/5 fade-up flex flex-col hover-lift">
+                    <meta itemprop="name" content="Freinage">
+                    <meta itemprop="description" content="Disques de frein neufs et d'occasion.">
+                    <div class="h-48 overflow-hidden relative bg-black shrink-0 flex items-center justify-center">
+                        <div
+                            class="absolute top-3 right-3 z-20 bg-brand-primary text-white px-2 py-1 text-[10px] font-bold uppercase tracking-widest shadow-md">
+                            Sur Devis</div>
+                        <img itemprop="image" src="img/img6.webp" alt="Disques de frein et plaquettes toutes marques"
+                            width="600" height="400" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-heading text-xl font-bold text-white uppercase mb-2">Freinage</h3>
+                        <p class="text-brand-muted text-sm mb-4 flex-grow">Disques et Plaquettes de frein.
+                            <strong>Brembo, Ferodo, Valeo</strong>. Sécurité maximale à prix discount.
+                        </p>
+                        <button onclick="openModalWithContext('Disques de Frein')"
+                            class="w-full border border-white/20 text-brand-light font-bold uppercase text-xs py-3 hover:bg-white hover:text-brand-black transition-colors tracking-widest mt-auto">
+                            Prix & Dispo
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Demande Spécifique -->
+                <div
+                    class="bg-brand-primary/10 rounded-lg overflow-hidden shadow-card group border-2 border-dashed border-brand-primary/30 flex flex-col items-center justify-center p-6 text-center fade-up flex-col hover-lift">
+                    <div
+                        class="w-16 h-16 rounded-full bg-brand-primary/20 flex items-center justify-center mb-4 mt-auto">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-brand-primary"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white uppercase mb-2">Autre Pièce ?</h3>
+                    <p class="text-brand-muted text-sm mb-6">Vous cherchez une pièce spécifique qui n'est pas listée ?
+                    </p>
+                    <button onclick="openModalWithContext('Demande Spécifique')"
+                        class="bg-brand-primary hover:bg-brand-primaryHover text-white font-bold uppercase px-6 py-3 rounded shadow-lg transition-colors text-sm mb-auto">
+                        Faire une demande
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVEAU: SECTION AVIS CLIENTS (Preuve Sociale) -->
+    <section id="avis" class="py-16 bg-brand-surface border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <h3 class="text-white font-heading font-bold text-2xl uppercase mb-10 text-center">Ils nous font confiance
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Avis 1 -->
+                <div class="bg-brand-dark p-6 rounded-lg border border-white/5 shadow-lg fade-up">
+                    <div class="flex text-yellow-500 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-brand-light text-sm italic mb-4">"Turbo reçu le lendemain pour ma Golf 7. Prix
+                        imbattable par rapport aux concessions."</p>
+                    <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                        <span class="font-bold text-white text-sm">Marc D.</span>
+                        <span class="text-[10px] text-brand-success flex items-center gap-1"><i
+                                class="fa-solid fa-check-circle"></i> Achat vérifié</span>
+                    </div>
+                </div>
+                <!-- Avis 2 -->
+                <div class="bg-brand-dark p-6 rounded-lg border border-white/5 shadow-lg fade-up"
+                    style="transition-delay: 100ms;">
+                    <div class="flex text-yellow-500 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-brand-light text-sm italic mb-4">"Équipe pro au téléphone qui a vérifié la
+                        compatibilité avec ma plaque. Je recommande."</p>
+                    <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                        <span class="font-bold text-white text-sm">Sophie L.</span>
+                        <span class="text-[10px] text-brand-success flex items-center gap-1"><i
+                                class="fa-solid fa-check-circle"></i> Achat vérifié</span>
+                    </div>
+                </div>
+                <!-- Avis 3 -->
+                <div class="bg-brand-dark p-6 rounded-lg border border-white/5 shadow-lg fade-up"
+                    style="transition-delay: 200ms;">
+                    <div class="flex text-yellow-500 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-brand-light text-sm italic mb-4">"Moteur complet monté par mon garagiste, tourne
+                        comme une horloge. Merci pour la rapidité."</p>
+                    <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                        <span class="font-bold text-white text-sm">Julien P.</span>
+                        <span class="text-[10px] text-brand-success flex items-center gap-1"><i
+                                class="fa-solid fa-check-circle"></i> Achat vérifié</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAGASIN -->
+    <section id="atelier" class="py-16 md:py-24 bg-brand-black border-t border-white/5 scroll-mt-24">
+        <div class="container mx-auto px-4 md:px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row gap-10 md:gap-16 items-center">
+                <div class="lg:w-1/2 fade-up">
+                    <div class="border-l-4 border-brand-primary pl-4 md:pl-6 mb-6 md:mb-8">
+                        <h2
+                            class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white uppercase leading-tight">
+                            Le Magasin.</h2>
+                    </div>
+                    <p class="text-brand-muted text-base md:text-lg mb-8 md:mb-10 font-light leading-relaxed">Un vrai
+                        comptoir à Pontonx-sur-l'Adour pour récupérer vos commandes. Nos experts vous accueillent pour
+                        valider vos pièces.</p>
+                    <div class="grid gap-6 md:gap-8">
+                        <div class="flex gap-4 md:gap-6 items-start">
+                            <div
+                                class="w-10 h-10 md:w-12 md:h-12 rounded bg-brand-surface flex items-center justify-center text-brand-primary text-lg md:text-xl shrink-0 border border-white/10">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white uppercase mb-1">Adresse</h4>
+                                <p class="text-brand-muted text-sm">258 avenue du Marensin,<br>40465 Pontonx-sur-l'Adour
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 md:gap-6 items-start">
+                            <div
+                                class="w-10 h-10 md:w-12 md:h-12 rounded bg-brand-surface flex items-center justify-center text-brand-primary text-lg md:text-xl shrink-0 border border-white/10">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white uppercase mb-1">Horaires</h4>
+                                <p class="text-brand-muted text-sm">Lun-Ven : 9h-12h / 14h-17h30<br>Samedi : Sur RDV</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10 md:mt-12 pt-8 border-t border-white/10">
+                        <a href="tel:0641319075"
+                            class="inline-flex items-center gap-3 md:gap-4 text-2xl md:text-3xl font-heading font-bold text-white hover:text-brand-primary transition-colors group">
+                            06 41 31 90 75
+                            <i
+                                class="fa-solid fa-arrow-right text-lg md:text-xl transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full fade-up">
+                    <div
+                        class="relative h-[300px] md:h-[500px] bg-black rounded-lg overflow-hidden shadow-2xl group border border-white/5">
+                        <img src="img/img1.jpg" alt="Façade du magasin Distrib.cars à Pontonx-sur-l'Adour" width="800"
+                            height="600" loading="lazy"
+                            class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-700">
+                        <div
+                            class="absolute bottom-0 left-0 w-full p-6 md:p-8 bg-gradient-to-t from-black to-transparent">
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-green-500 animate-pulse"></span>
+                                <span
+                                    class="text-white font-heading font-bold uppercase tracking-widest text-xs md:text-sm">Ouvert
+                                    Aujourd'hui</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOUVEAU: SECTION FAQ (Accordéon) -->
+    <!-- NOUVEAU: SECTION FAQ (Accordéon) -->
+    <section id="faq" class="py-16 bg-brand-dark border-t border-white/5">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h3 class="text-white font-heading font-bold text-2xl uppercase mb-10 text-center">Questions Fréquentes</h3>
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="border border-white/10 rounded-lg overflow-hidden bg-brand-surface">
+                    <button
+                        class="w-full flex justify-between items-center p-4 text-left text-white font-bold hover:bg-white/5 transition-colors"
+                        onclick="this.parentElement.classList.toggle('faq-active')">
+                        <span>Vos pièces sont-elles garanties ?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-brand-black/50">
+                        <p class="p-4 text-brand-muted text-sm">Oui, toutes nos pièces neuves bénéficient de la garantie
+                            constructeur (généralement de 1 à 2 ans). Les pièces d’occasion sont testées et garanties de
+                            1 à 3 mois selon leur type. <a href="#expertise"
+                                class="text-brand-primary hover:underline">Voir notre catalogue</a>.</p>
+                    </div>
+                </div>
+                <!-- Q2 -->
+                <div class="border border-white/10 rounded-lg overflow-hidden bg-brand-surface">
+                    <button
+                        class="w-full flex justify-between items-center p-4 text-left text-white font-bold hover:bg-white/5 transition-colors"
+                        onclick="this.parentElement.classList.toggle('faq-active')">
+                        <span>Livrez-vous les pièces ?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-brand-black/50">
+                        <p class="p-4 text-brand-muted text-sm">Nous privilégions le retrait en magasin à Pontonx pour
+                            vous conseiller au mieux. Des expéditions sont possibles pour les professionnels ou sur
+                            demande spécifique.</p>
+                    </div>
+                </div>
+                <!-- Q3 -->
+                <div class="border border-white/10 rounded-lg overflow-hidden bg-brand-surface">
+                    <button
+                        class="w-full flex justify-between items-center p-4 text-left text-white font-bold hover:bg-white/5 transition-colors"
+                        onclick="this.parentElement.classList.toggle('faq-active')">
+                        <span>Quels moyens de paiement acceptez-vous ?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-brand-black/50">
+                        <p class="p-4 text-brand-muted text-sm">Nous acceptons les cartes bancaires, les espèces et les
+                            virements (pour les commandes importantes).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-black text-white border-t-4 border-brand-primary pt-16 pb-24 lg:pb-16">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Col 1: Brand -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <h4 class="font-heading font-bold text-2xl tracking-tighter mb-4">DISTRIB<span
+                        class="text-brand-primary">.CARS</span></h4>
+                <p class="text-gray-400 text-sm leading-relaxed">Votre partenaire de confiance pour les pièces
+                    automobiles dans les Landes. Vente spécialisée.</p>
+                <p class="text-gray-500 text-xs mt-4">Lun-Ven: 9h-12h / 14h-17h30 <br> Sam: Sur RDV</p>
+            </div>
+
+            <!-- Col 2: Navigation -->
+            <div class="flex flex-col items-center md:items-start">
+                <h5 class="font-heading font-bold uppercase text-sm text-gray-500 mb-4">Navigation</h5>
+                <div class="flex flex-col gap-3">
+                    <a href="#expertise" class="text-gray-400 hover:text-white transition-colors text-sm">Catalogue</a>
+                    <a href="#atelier" class="text-gray-400 hover:text-white transition-colors text-sm">Le Magasin</a>
+                </div>
+            </div>
+
+            <!-- Col 3: Aide -->
+            <div class="flex flex-col items-center md:items-start">
+                <h5 class="font-heading font-bold uppercase text-sm text-gray-500 mb-4">Aide</h5>
+                <div class="flex flex-col gap-3">
+                    <a href="#faq" class="text-gray-400 hover:text-white transition-colors text-sm">FAQ</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors text-sm">Contact</a>
+                    <button onclick="openLegalModal()"
+                        class="text-gray-400 hover:text-white transition-colors text-sm text-left">Mentions
+                        Légales</button>
+                </div>
+            </div>
+
+            <!-- Col 4: Payment & Copyright -->
+            <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                <h5 class="font-heading font-bold uppercase text-sm text-gray-500 mb-4">Paiement Sécurisé</h5>
+                <div class="flex gap-3 text-2xl text-gray-500 mb-6">
+                    <i class="fa-brands fa-cc-visa hover:text-white transition-colors" title="Visa"></i>
+                    <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors" title="Mastercard"></i>
+                    <i class="fa-solid fa-money-bill-wave hover:text-white transition-colors" title="Espèces"></i>
+                    <i class="fa-solid fa-building-columns hover:text-white transition-colors" title="Virement"></i>
+                </div>
+                <p class="text-gray-600 text-xs uppercase tracking-widest">© 2025 DISTRIB.CARS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NOUVEAU: STICKY BAR MOBILE -->
+    <div class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-brand-surface border-t border-white/10 shadow-lg flex">
+        <a href="tel:0641319075"
+            class="w-1/2 bg-brand-dark hover:bg-gray-800 text-white font-bold py-4 text-center flex justify-center items-center gap-2 transition-colors">
+            <i class="fa-solid fa-phone"></i> Appeler
+        </a>
+        <button onclick="openModal()"
+            class="w-1/2 bg-brand-primary hover:bg-brand-primaryHover text-white font-bold py-4 text-center flex justify-center items-center gap-2 transition-colors">
+            <i class="fa-solid fa-file-invoice"></i> Devis Gratuit
+        </button>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        class="back-to-top bg-brand-primary hover:bg-brand-primaryHover text-white w-10 h-10 md:w-12 md:h-12 rounded-full shadow-glow flex items-center justify-center transition-colors"
+        aria-label="Retour en haut">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- MODAL DEVIS -->
+    <div id="modal" role="dialog" aria-modal="true"
+        class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-brand-surface w-full max-w-3xl rounded shadow-2xl transform transition-all scale-95 duration-300 border border-white/10 max-h-[90vh] overflow-y-auto"
+            id="modal-content">
+            <div class="bg-brand-dark p-4 flex justify-between items-center border-b border-white/10 sticky top-0 z-10">
+                <h3 class="text-white font-heading font-bold uppercase text-lg tracking-widest">Demande de Devis</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white" aria-label="Fermer la modale"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <form class="p-6 flex flex-col gap-6" onsubmit="handleSubmit(event)">
+                <!-- ⚠️ CONVERSION : Option de rappel rapide -->
+                <div class="bg-brand-primary/10 border border-brand-primary/20 p-4 rounded mb-2">
+                    <p class="text-brand-primary text-xs font-bold uppercase mb-2"><i class="fa-solid fa-bolt"></i>
+                        Pressé ?</p>
+                    <p class="text-brand-muted text-xs">Remplissez juste votre téléphone, on vous rappelle.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- ⚠️ UX : Meilleure séparation visuelle des étapes -->
+                    <div class="flex flex-col gap-4 bg-white/5 p-4 rounded border-l-4 border-brand-primary">
+                        <h4
+                            class="text-brand-primary font-bold uppercase text-xs border-b border-white/10 pb-2 flex items-center gap-2">
+                            <span
+                                class="bg-brand-primary text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px]">1</span>
+                            Véhicule & Pièce
+                        </h4>
+                        <div>
+                            <label for="modal-plate-input"
+                                class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Immatriculation</label>
+                            <input type="text" id="modal-plate-input"
+                                class="w-full bg-brand-dark p-3 rounded text-center font-mono font-bold text-lg uppercase border border-white/10 text-white focus:border-brand-primary outline-none plate-input">
+                        </div>
+                        <div class="relative">
+                            <label for="part-search"
+                                class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Pièce(s)
+                                Recherchée(s)</label>
+                            <div class="relative">
+                                <input type="text" id="part-search"
+                                    class="w-full bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none"
+                                    placeholder="Tapez et sélectionnez (ex: Turbo)..."
+                                    aria-label="Rechercher une pièce">
+                                <div id="autocomplete-list" class="autocomplete-items hidden"></div>
+                            </div>
+                            <!-- Container des tags -->
+                            <div id="selected-parts-container"
+                                class="flex flex-col gap-2 mt-2 max-h-60 overflow-y-auto pr-1 custom-scrollbar"></div>
+
+                            <!-- Champ Détails -->
+                            <div class="mt-3">
+                                <label for="input-details"
+                                    class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Précisions /
+                                    Détails (Optionnel)</label>
+                                <textarea id="input-details" rows="2"
+                                    class="w-full bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none resize-none"
+                                    placeholder="Ex: Côté gauche, Réf OEM, Année spécifique..."></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-4 bg-white/5 p-4 rounded border-l-4 border-white/20">
+                        <h4
+                            class="text-brand-primary font-bold uppercase text-xs border-b border-white/10 pb-2 flex items-center gap-2">
+                            <span
+                                class="bg-brand-primary text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px]">2</span>
+                            Coordonnées
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" id="input-lastname"
+                                class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none"
+                                placeholder="Nom" required aria-label="Nom">
+                            <input type="text" id="input-firstname"
+                                class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none"
+                                placeholder="Prénom" required aria-label="Prénom">
+                        </div>
+                        <input type="tel" id="input-phone"
+                            class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none"
+                            placeholder="Téléphone (06...)" required maxlength="14" aria-label="Téléphone">
+                        <input type="email" id="input-email"
+                            class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none"
+                            placeholder="Email" required aria-label="Email">
+                        <div class="relative">
+                            <input type="text" id="input-address"
+                                class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none w-full"
+                                placeholder="Adresse (N° et Rue)" autocomplete="off" required aria-label="Adresse">
+                            <div id="address-suggestions"
+                                class="absolute left-0 right-0 bg-brand-surface border border-white/10 rounded-b shadow-xl z-50 max-h-48 overflow-y-auto hidden">
+                            </div>
+                        </div>
+
+                        <!-- Complement (Always visible) -->
+                        <input type="text" id="input-complement"
+                            class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none w-full mt-2"
+                            placeholder="Complément d'adresse (Appt, Etage, Bâtiment...)" autocomplete="off"
+                            aria-label="Complément d'adresse">
+
+                        <!-- Manual Fields (Hidden by default) -->
+                        <div id="manual-address-fields" class="hidden grid grid-cols-2 gap-2 mt-2">
+                            <input type="text" id="input-zip"
+                                class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none w-full"
+                                placeholder="Code Postal" aria-label="Code Postal">
+                            <input type="text" id="input-city"
+                                class="bg-brand-dark border border-white/10 rounded p-3 text-sm text-white focus:border-brand-primary outline-none w-full"
+                                placeholder="Ville" aria-label="Ville">
+                        </div>
+                        <input type="hidden" id="input-street">
+
+                        <p id="manual-entry-trigger"
+                            class="text-[11px] text-brand-muted mt-2 ml-1 cursor-pointer hover:text-white transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-pen-to-square"></i> Si l'adresse ne s'affiche pas, saisissez-la
+                            manuellement.
+                        </p>
+                    </div>
+                </div>
+                <button type="submit"
+                    class="bg-brand-primary hover:bg-brand-primaryHover text-white font-heading font-bold uppercase py-4 mt-2 rounded shadow-lg w-full transition-colors">
+                    Envoyer ma demande
+                </button>
+                <p class="text-center text-xs text-brand-muted mt-2">Réponse sous 4h pendant les heures d'ouverture.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL MENTIONS LEGALES -->
+    <div id="legal-modal" role="dialog" aria-modal="true"
+        class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-brand-surface w-full max-w-2xl rounded shadow-2xl transform transition-all scale-95 duration-300 border border-white/10 max-h-[80vh] overflow-y-auto"
+            id="legal-content">
+            <div class="bg-brand-dark p-4 flex justify-between items-center border-b border-white/10 sticky top-0 z-10">
+                <h3 class="text-white font-heading font-bold uppercase text-lg tracking-widest">Mentions Légales</h3>
+                <button onclick="closeLegalModal()" class="text-gray-400 hover:text-white" aria-label="Fermer"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-6 text-brand-muted text-sm space-y-4">
+                <p><strong>Éditeur du site :</strong> DISTRIB.CARS<br>
+                    Siège social : 258 avenue du Marensin, 40465 Pontonx-sur-l'Adour<br>
+                    Téléphone : 06 41 31 90 75</p>
+
+                <p><strong>Hébergement :</strong><br>
+                    Ce site est hébergé par O2Switch<br>
+                    Adresse :
+                    Chemin des Pardiaux
+                    63000 Clermont-Ferrand </p>
+
+                <p><strong>Propriété intellectuelle :</strong><br>
+                    L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur et
+                    la propriété intellectuelle. Tous les droits de reproduction sont réservés.</p>
+
+                <p><strong>Données personnelles :</strong><br>
+                    Les informations recueillies font l’objet d’un traitement informatique destiné à la gestion de la
+                    clientèle. Conformément à la loi « informatique et libertés », vous bénéficiez d’un droit d’accès et
+                    de rectification aux informations qui vous concernent.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
